@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Przekaż 1,5% podatku">
+  <div class="kontener sekcja">
+    <h1>Przekaż 1,5% podatku na UTW Siewierz</h1>
+    <p>W zeznaniu podatkowym PIT wpisz w rubryce o przekazaniu 1,5% podatku:</p>
+    <dl class="dane">
+      <div><dt>Numer KRS</dt><dd>0000215720</dd></div>
+      <div><dt>Cel szczegółowy</dt><dd>UTW SIEWIERZ</dd></div>
+    </dl>
+    <p>Wpisanie celu szczegółowego jest konieczne, aby pieniądze trafiły do naszego Stowarzyszenia.</p>
+  </div>
+</Base>
+<style>
+  .dane { display: grid; gap: 0.8rem; margin: 1.5rem 0; max-width: 28rem; }
+  .dane div { border: 2px solid var(--atrament); border-radius: 8px; padding: 0.8rem 1rem; }
+  dt { color: var(--szary); font-size: 0.9rem; }
+  dd { margin: 0; font-family: var(--font-naglowki); font-weight: 700; font-size: 1.8rem; letter-spacing: 0.03em; }
+</style>

@@ -1,0 +1,87 @@
+---
+import { u } from '../data/url';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Kartka from '../components/Kartka.astro';
+import Wydarzenia from '../components/Wydarzenia.astro';
+import ListaWpisow from '../components/ListaWpisow.astro';
+import { WYDARZENIA, rozbijDate } from '../data/site';
+
+const aktualnosci = (await getCollection('aktualnosci')).sort((a, b) => b.data.nr - a.data.nr);
+const [najblizsze, ...kolejne] = WYDARZENIA;
+const d = rozbijDate(najblizsze.data);
+---
+<Base title="Start">
+  <section class="sekcja sekcja--mgla">
+    <div class="kontener bohater">
+      <div class="powitanie">
+        <h1>Wykłady, zajęcia i wyjazdy dla seniorów z Siewierza i okolic</h1>
+        <p>Stowarzyszenie Uniwersytet Trzeciego Wieku w Siewierzu. Nauka to pokarm dla rozumu.</p>
+      </div>
+      <div class="najblizsze">
+        <h2>Najbliższe spotkanie</h2>
+        <div class="najblizsze-tresc">
+          <Kartka data={najblizsze.data} duza />
+          <div>
+            <p class="tytul">{najblizsze.tytul}</p>
+            <p class="kiedy">{d.dzienTyg}, {d.dzien} {d.miesiac}<br />godz. {najblizsze.godzina}</p>
+            <p class="pomocniczy">{najblizsze.opis}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="kontener uklad sekcja">
+    <section aria-labelledby="h-akt">
+      <h2 id="h-akt">Aktualności</h2>
+      <ListaWpisow wpisy={aktualnosci.slice(0, 4)} baza="/aktualnosci/" />
+      <p class="dalej"><a class="przycisk" href={u('/aktualnosci/')}>Wszystkie aktualności</a></p>
+    </section>
+    <aside aria-labelledby="h-kal">
+      <h2 id="h-kal">W kalendarzu</h2>
+      <Wydarzenia lista={kolejne.slice(0, 3)} />
+      <p class="dalej"><a href={u('/kalendarz/')}>Cały kalendarz wydarzeń</a></p>
+    </aside>
+  </div>
+
+  <section class="sekcja sekcja--mgla" aria-labelledby="h-skroty">
+    <div class="kontener">
+      <h2 id="h-skroty">Na skróty</h2>
+      <ul class="skroty">
+        <li><a href={u('/harmonogram/')}><strong>Harmonogram zajęć</strong><span>Dni i godziny zajęć sekcji</span></a></li>
+        <li><a href={u('/erasmus/')}><strong>Erasmus+ i granty</strong><span>Nasze projekty i wyjazdy szkoleniowe</span></a></li>
+        <li><a href={u('/przekaz-1-5-procent/')}><strong>Przekaż 1,5% podatku</strong><span>Jak wesprzeć UTW w zeznaniu PIT</span></a></li>
+        <li><a href={u('/archiwum/')}><strong>Archiwum relacji</strong><span>Wydarzenia z lat 2022–2026</span></a></li>
+      </ul>
+    </div>
+  </section>
+</Base>
+<style>
+  .bohater { display: grid; gap: 2rem; align-items: center; }
+  .powitanie p { font-size: 1.1rem; }
+  .najblizsze { background: var(--papier); border: 2px solid var(--atrament); border-radius: 10px; padding: 1.25rem; }
+  .najblizsze h2 { font-size: 1.1rem; font-family: var(--font-tekst); color: var(--szary); margin-bottom: 0.8rem; }
+  .najblizsze-tresc { display: flex; gap: 1.25rem; align-items: center; }
+  .tytul { font-family: var(--font-naglowki); font-weight: 700; font-size: 1.4rem; line-height: 1.2; margin-bottom: 0.4rem; }
+  .kiedy { font-weight: 700; margin-bottom: 0.4rem; }
+  .najblizsze .pomocniczy { margin: 0; }
+  .uklad { display: grid; gap: 2.5rem; }
+  .dalej { margin-top: 1.5rem; }
+  .skroty { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; }
+  .skroty a {
+    display: block; height: 100%; padding: 1rem 1.2rem;
+    background: var(--papier); border-left: 6px solid var(--musztarda); border-radius: 4px;
+    text-decoration: none;
+  }
+  .skroty a:hover { border-left-color: var(--zielen); }
+  .skroty strong { display: block; font-size: 1.1rem; }
+  .skroty span { color: var(--szary); font-size: 0.95rem; }
+  @media (max-width: 40rem) { .najblizsze-tresc { gap: 1rem; } .najblizsze-tresc :global(.duza) { width: 6.2rem; } .najblizsze-tresc :global(.duza .dzien) { font-size: 2.8rem; } .tytul { font-size: 1.2rem; } }
+  @media (min-width: 48rem) { .skroty { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 64rem) {
+    .bohater { grid-template-columns: 1.2fr 1fr; }
+    .uklad { grid-template-columns: 1.7fr 1fr; }
+    .skroty { grid-template-columns: repeat(4, 1fr); }
+  }
+</style>

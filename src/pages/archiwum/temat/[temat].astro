@@ -1,0 +1,31 @@
+---
+import { u } from '../../../data/url';
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import ArchiwumNawigacja from '../../../components/ArchiwumNawigacja.astro';
+import { TEMATY, type Temat } from '../../../data/site';
+export function getStaticPaths() {
+  return Object.keys(TEMATY).map((temat) => ({ params: { temat } }));
+}
+const temat = Astro.params.temat as Temat;
+const wszystkie = [...(await getCollection('aktualnosci')).map((w) => ({ ...w, baza: '/aktualnosci/' })), ...(await getCollection('archiwum')).map((w) => ({ ...w, baza: '/archiwum/' }))];
+const wpisy = wszystkie.filter((w) => w.data.temat === temat).sort((a, b) => b.data.rok - a.data.rok || b.data.nr - a.data.nr);
+---
+<Base title={TEMATY[temat]}>
+  <div class="kontener sekcja">
+    <p><a href={u('/archiwum/')}>‹ Archiwum</a></p>
+    <h1>{TEMATY[temat]}</h1>
+    <ArchiwumNawigacja aktywny={temat} />
+    <ul class="lista">
+      {wpisy.map((w) => (
+        <li><a href={u(`${w.baza}${w.id}/`)}>{w.data.title}</a> <span class="pomocniczy">{w.data.rok}</span></li>
+      ))}
+    </ul>
+  </div>
+</Base>
+<style>
+  .lista { list-style: none; padding: 0; margin: 0; }
+  .lista li { padding-block: 0.8rem; border-bottom: 1px solid var(--linia); font-size: 1.05rem; }
+  .lista a { font-weight: 700; text-decoration: none; }
+  .lista a:hover { text-decoration: underline; }
+</style>

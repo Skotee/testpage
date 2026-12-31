@@ -1,0 +1,11 @@
+---
+import { getCollection, render } from 'astro:content';
+import Wpis from '../../layouts/Wpis.astro';
+export async function getStaticPaths() {
+  const wpisy = await getCollection('archiwum');
+  return wpisy.map((w) => ({ params: { id: w.id }, props: { w } }));
+}
+const { w } = Astro.props;
+const { Content } = await render(w);
+---
+<Wpis {...w.data} powrot={{ href: '/archiwum/', label: 'Archiwum' }}><Content /></Wpis>

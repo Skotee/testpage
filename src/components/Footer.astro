@@ -1,0 +1,36 @@
+---
+import { u } from '../data/url';
+---
+<footer class="stopka">
+  <div class="kontener siatka">
+    <div>
+      <h2>Kontakt</h2>
+      <p>Stowarzyszenie Uniwersytet Trzeciego Wieku w Siewierzu<br />
+      e-mail: <a href="mailto:utwsiewierz@tlen.pl">utwsiewierz@tlen.pl</a></p>
+      <p>Powiadomienia SMS: wyślij <strong>SIEWIERZ.UTW</strong> na numer <strong>4322</strong>.</p>
+    </div>
+    <div>
+      <h2>Na skróty</h2>
+      <ul>
+        <li><a href={u('/harmonogram/')}>Harmonogram zajęć</a></li>
+        <li><a href={u('/przekaz-1-5-procent/')}>Przekaż 1,5% podatku</a></li>
+        <li><a href={u('/dokumenty/')}>Dokumenty do pobrania</a></li>
+        <li><a href={u('/klauzula-rodo/')}>Klauzula RODO</a></li>
+        <li><a href={u('/deklaracja-dostepnosci/')}>Deklaracja dostępności</a></li>
+        <li><a href="https://www.facebook.com/">Facebook UTW Siewierz</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="kontener prototyp">Prototyp nowej strony. Daty, godziny, zdjęcia i treści wpisów są przykładowe.</p>
+</footer>
+<style>
+  .stopka { background: var(--atrament); color: var(--papier); padding-block: 2.5rem 1.5rem; margin-top: 3rem; }
+  .stopka a { color: var(--papier); }
+  .stopka a:hover { color: var(--musztarda); }
+  .stopka h2 { font-size: 1.2rem; color: var(--musztarda); }
+  .stopka ul { list-style: none; padding: 0; margin: 0; }
+  .stopka li { padding-block: 0.3rem; }
+  .siatka { display: grid; gap: 1.5rem; }
+  @media (min-width: 48rem) { .siatka { grid-template-columns: 1.3fr 1fr; } }
+  .prototyp { font-size: 0.85rem; opacity: 0.85; border-top: 1px solid rgb(255 255 255 / 0.25); padding-top: 1rem; margin-top: 1.5rem; max-width: none; }
+</style>

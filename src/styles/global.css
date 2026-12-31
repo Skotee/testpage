@@ -1,0 +1,85 @@
+@import '@fontsource/lexend/400.css';
+@import '@fontsource/lexend/600.css';
+@import '@fontsource/literata/600.css';
+@import '@fontsource/literata/700.css';
+
+:root {
+  --atrament: #1b2a41;   /* tekst, nagłówki, bloki dat */
+  --papier: #ffffff;     /* tło */
+  --mgla: #eef1f5;       /* tło sekcji */
+  --linia: #c5cdd8;      /* obramowania */
+  --musztarda: #f2b630;  /* komunikaty, akcent kalendarza */
+  --zielen: #2e6a4f;     /* linki aktywne, tematy */
+  --szary: #4a5668;      /* tekst pomocniczy (kontrast 7:1) */
+
+  --font-tekst: 'Lexend', system-ui, sans-serif;
+  --font-naglowki: 'Literata', Georgia, serif;
+  --szer: 70rem;
+  --tekst: 40rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 118.75%; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--papier);
+  color: var(--atrament);
+  font-family: var(--font-tekst);
+  line-height: 1.6;
+}
+img { max-width: 100%; display: block; }
+
+h1, h2, h3 {
+  font-family: var(--font-naglowki);
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 0.6em;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(1.75rem, 1.3rem + 2vw, 2.6rem); }
+h2 { font-size: clamp(1.35rem, 1.15rem + 1vw, 1.8rem); }
+h3 { font-size: 1.15rem; }
+p { margin: 0 0 1em; max-width: var(--tekst); }
+
+a { color: var(--atrament); text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+a:hover { color: var(--zielen); }
+:focus-visible { outline: 4px solid var(--musztarda); outline-offset: 3px; border-radius: 2px; }
+
+.kontener { width: min(100% - 2rem, var(--szer)); margin-inline: auto; }
+.sekcja { padding-block: 2.5rem; }
+.sekcja--mgla { background: var(--mgla); }
+
+.pomin { position: absolute; left: -999px; top: 0.5rem; background: var(--atrament); color: var(--papier); padding: 0.6rem 1rem; z-index: 10; }
+.pomin:focus { left: 0.5rem; }
+
+.pomocniczy { color: var(--szary); }
+
+.przycisk {
+  display: inline-block;
+  background: var(--atrament);
+  color: var(--papier);
+  padding: 0.7rem 1.2rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 700;
+}
+.przycisk:hover { background: var(--zielen); color: var(--papier); }
+
+.temat {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--zielen);
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  padding: 0.05rem 0.65rem;
+  text-decoration: none;
+}
+
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+
+@media print {
+  .naglowek nav, .komunikat, .stopka, .pomin { display: none !important; }
+  html { font-size: 100%; }
+  a { text-decoration: none; }
+}

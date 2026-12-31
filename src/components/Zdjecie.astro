@@ -1,0 +1,16 @@
+---
+// Zaślepka zdjęcia w prototypie
+interface Props { podpis?: string; proporcja?: string }
+const { podpis = 'Zdjęcie z wydarzenia', proporcja = '4 / 3' } = Astro.props;
+---
+<div class="zdjecie" style={`aspect-ratio: ${proporcja}`} role="img" aria-label={podpis}>
+  <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="34" cy="14" r="5" /><path d="M4 40 L18 22 L27 32 L33 25 L44 40 Z" /></svg>
+</div>
+<style>
+  .zdjecie {
+    display: grid; place-items: center;
+    background: linear-gradient(160deg, #dde4ee, #c8d3e1);
+    border-radius: 6px; width: 100%;
+  }
+  svg { width: 22%; max-width: 4rem; fill: rgb(27 42 65 / 0.28); }
+</style>

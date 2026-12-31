@@ -1,0 +1,14 @@
+---
+import { u } from '../../data/url';
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ListaWpisow from '../../components/ListaWpisow.astro';
+const wpisy = (await getCollection('aktualnosci')).sort((a, b) => b.data.nr - a.data.nr);
+---
+<Base title="Aktualności">
+  <div class="kontener sekcja">
+    <h1>Aktualności</h1>
+    <p>Wpisy z roku akademickiego 2026/2027. Starsze relacje znajdziesz w <a href={u('/archiwum/')}>archiwum</a>.</p>
+    <ListaWpisow wpisy={wpisy} baza="/aktualnosci/" />
+  </div>
+</Base>

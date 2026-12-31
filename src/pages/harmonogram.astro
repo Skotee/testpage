@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import { ZAJECIA } from '../data/site';
+---
+<Base title="Harmonogram zajęć">
+  <div class="kontener sekcja">
+    <h1>Harmonogram zajęć</h1>
+    <p>Stały plan zajęć sekcji w roku akademickim 2026/2027. <a href="#" class="pdf">Pobierz harmonogram (PDF)</a></p>
+    <table>
+      <caption class="pomocniczy">Dni i godziny w prototypie są przykładowe.</caption>
+      <thead><tr><th scope="col">Sekcja</th><th scope="col">Dzień</th><th scope="col">Godzina</th><th scope="col">Miejsce</th></tr></thead>
+      <tbody>
+        {ZAJECIA.map((z) => (
+          <tr><th scope="row">{z.sekcja}</th><td data-etykieta="Dzień">{z.dzien}</td><td data-etykieta="Godzina">{z.godzina}</td><td data-etykieta="Miejsce">{z.miejsce}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</Base>
+<style>
+  table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+  caption { caption-side: bottom; text-align: left; padding-top: 0.6rem; font-size: 0.9rem; }
+  th, td { text-align: left; padding: 0.7rem 0.6rem; border-bottom: 1px solid var(--linia); vertical-align: top; }
+  thead th { border-bottom: 3px solid var(--atrament); }
+  tbody th { font-weight: 700; }
+  @media (max-width: 40rem) {
+    thead { position: absolute; left: -9999px; }
+    tr { display: block; padding-block: 0.8rem; border-bottom: 1px solid var(--linia); }
+    th, td { display: block; border: 0; padding: 0.1rem 0; }
+    tbody th { font-size: 1.1rem; margin-bottom: 0.3rem; }
+    td::before { content: attr(data-etykieta) ': '; color: var(--szary); }
+  }
+</style>

@@ -1,0 +1,34 @@
+---
+import { u } from '../data/url';
+---
+<section class="szukaj" aria-labelledby="h-szukaj">
+  <h2 id="h-szukaj">Szukaj w archiwum</h2>
+  <p class="pomocniczy">Wpisz np. Kraków, Erasmus albo wycieczka.</p>
+  <div id="wyszukiwarka"></div>
+</section>
+<link href={u('/pagefind/pagefind-ui.css')} rel="stylesheet" />
+<script is:inline src={u('/pagefind/pagefind-ui.js')}></script>
+<script is:inline define:vars={{ baseUrl: u('/') }}>
+  window.addEventListener('DOMContentLoaded', () => {
+    new PagefindUI({
+      element: '#wyszukiwarka',
+      baseUrl,
+      showSubResults: false,
+      showImages: false,
+      translations: { placeholder: 'Wpisz szukane słowo', clear_search: 'Wyczyść', zero_results: 'Brak wyników dla [SEARCH_TERM]', many_results: 'Znaleziono [COUNT] wyników dla [SEARCH_TERM]', one_result: 'Znaleziono 1 wynik dla [SEARCH_TERM]', load_more: 'Pokaż więcej', filters_label: 'Filtry' },
+    });
+  });
+</script>
+<style is:global>
+  .szukaj { background: var(--mgla); padding: 1.25rem; border-radius: 8px; margin-bottom: 2rem; }
+  .szukaj h2 { font-size: 1.2rem; margin-bottom: 0.2rem; }
+  #wyszukiwarka {
+    --pagefind-ui-scale: 1;
+    --pagefind-ui-primary: #1b2a41;
+    --pagefind-ui-text: #1b2a41;
+    --pagefind-ui-border: #1b2a41;
+    --pagefind-ui-border-width: 2px;
+    --pagefind-ui-border-radius: 6px;
+    --pagefind-ui-font: 'Lexend', system-ui, sans-serif;
+  }
+</style>

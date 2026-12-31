@@ -1,0 +1,28 @@
+---
+// Kartka z kalendarza: data wydarzenia jako blok (element rozpoznawczy strony)
+import { rozbijDate } from '../data/site';
+interface Props { data: string; duza?: boolean }
+const { data, duza = false } = Astro.props;
+const d = rozbijDate(data);
+---
+<span class:list={['kartka', { duza }]} aria-hidden="true">
+  <span class="dzien-tyg">{d.dzienTyg}</span>
+  <span class="dzien">{d.dzien}</span>
+  <span class="miesiac">{d.miesiac}</span>
+</span>
+<style>
+  .kartka {
+    display: inline-flex; flex-direction: column; align-items: center;
+    width: 5.2rem; flex: none;
+    background: var(--papier); color: var(--atrament);
+    border: 2px solid var(--atrament); border-radius: 8px;
+    overflow: hidden; text-align: center; line-height: 1.1;
+  }
+  .dzien-tyg { width: 100%; background: var(--musztarda); font-size: 0.7rem; font-weight: 700; padding: 0.25rem 0; }
+  .dzien { font-family: var(--font-naglowki); font-weight: 700; font-size: 2rem; padding-top: 0.2rem; }
+  .miesiac { font-size: 0.75rem; padding-bottom: 0.4rem; }
+  .duza { width: 8rem; }
+  .duza .dzien-tyg { font-size: 0.85rem; padding: 0.35rem 0; }
+  .duza .dzien { font-size: 3.6rem; }
+  .duza .miesiac { font-size: 0.95rem; padding-bottom: 0.6rem; }
+</style>

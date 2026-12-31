@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ListaWpisow from '../../components/ListaWpisow.astro';
+import ArchiwumNawigacja from '../../components/ArchiwumNawigacja.astro';
+import Szukaj from '../../components/Szukaj.astro';
+const wpisy = (await getCollection('archiwum')).sort((a, b) => b.data.rok - a.data.rok || b.data.nr - a.data.nr);
+const lata = [...new Set(wpisy.map((w) => w.data.rok))];
+---
+<Base title="Archiwum">
+  <div class="kontener sekcja">
+    <h1>Archiwum relacji</h1>
+    <p>Relacje z wydarzeń UTW z lat 2022–2026.</p>
+    <Szukaj />
+    <ArchiwumNawigacja />
+    <nav aria-label="Lata" class="lata">
+      <h2>Przejdź do roku</h2>
+      <ul>{lata.map((r) => <li><a href={`#rok-${r}`}>{r}</a></li>)}</ul>
+    </nav>
+    {lata.map((r) => (
+      <section aria-labelledby={`rok-${r}`} class="rok">
+        <h2 id={`rok-${r}`}>{r}</h2>
+        <ListaWpisow wpisy={wpisy.filter((w) => w.data.rok === r)} baza="/archiwum/" zdjecia={false} />
+      </section>
+    ))}
+  </div>
+</Base>
+<style>
+  .lata h2 { font-size: 1.1rem; font-family: var(--font-tekst); }
+  .lata ul { list-style: none; padding: 0; margin: 0 0 1rem; display: flex; gap: 1.2rem; flex-wrap: wrap; font-weight: 700; font-size: 1.1rem; }
+  .rok { padding-top: 1.5rem; }
+  .rok h2 { border-bottom: 4px solid var(--musztarda); display: inline-block; padding-bottom: 0.1rem; }
+</style>

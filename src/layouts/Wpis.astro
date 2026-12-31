@@ -1,0 +1,32 @@
+---
+import { u } from '../data/url';
+import Base from './Base.astro';
+import Zdjecie from '../components/Zdjecie.astro';
+import { TEMATY } from '../data/site';
+interface Props { title: string; rok: number; temat: keyof typeof TEMATY; zdjecia: number; powrot: { href: string; label: string } }
+const { title, rok, temat, zdjecia, powrot } = Astro.props;
+---
+<Base title={title}>
+  <article class="kontener wpis" data-pagefind-body>
+    <p class="okruszki"><a href={u(powrot.href)}>{powrot.label}</a></p>
+    <h1>{title}</h1>
+    <p class="meta"><span class="pomocniczy" data-pagefind-meta="rok">{rok}</span> <a class="temat" href={u(`/archiwum/temat/${temat}/`)} data-pagefind-filter="temat">{TEMATY[temat]}</a></p>
+    <div class="tresc"><slot /></div>
+    {zdjecia > 0 && (
+      <section aria-label="Galeria zdjęć">
+        <h2>Zdjęcia ({zdjecia})</h2>
+        <ul class="galeria">
+          {Array.from({ length: zdjecia }, (_, i) => <li><Zdjecie podpis={`Zdjęcie ${i + 1} z ${zdjecia}: ${title}`} /></li>)}
+        </ul>
+      </section>
+    )}
+  </article>
+</Base>
+<style>
+  .wpis { padding-block: 2rem; }
+  .okruszki a::before { content: '‹ '; }
+  .meta { display: flex; gap: 0.6rem; align-items: center; }
+  .tresc { margin-block: 1.5rem 2rem; font-size: 1.05rem; }
+  .galeria { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
+  @media (min-width: 48rem) { .galeria { grid-template-columns: repeat(4, 1fr); } }
+</style>

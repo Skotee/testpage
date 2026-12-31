@@ -1,0 +1,22 @@
+---
+import { u } from '../data/url';
+import Base from '../layouts/Base.astro';
+export function getStaticPaths() {
+  const strony: Record<string, string> = {
+    'o-nas': 'O nas',
+    erasmus: 'Erasmus+ i granty',
+    dokumenty: 'Dokumenty do pobrania',
+    'klauzula-rodo': 'Klauzula RODO',
+    'deklaracja-dostepnosci': 'Deklaracja dostępności',
+  };
+  return Object.entries(strony).map(([strona, tytul]) => ({ params: { strona }, props: { tytul } }));
+}
+const { tytul } = Astro.props;
+---
+<Base title={tytul}>
+  <div class="kontener sekcja">
+    <h1>{tytul}</h1>
+    <p>Ta podstrona powstanie w pełnej wersji strony. Treść zostanie przeniesiona z obecnej strony UTW i przejrzana przez Stowarzyszenie.</p>
+    <p><a href={u('/')}>Wróć na stronę główną</a></p>
+  </div>
+</Base>

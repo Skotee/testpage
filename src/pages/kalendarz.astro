@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import Wydarzenia from '../components/Wydarzenia.astro';
+import { WYDARZENIA } from '../data/site';
+---
+<Base title="Kalendarz wydarzeń">
+  <div class="kontener sekcja">
+    <h1>Kalendarz wydarzeń</h1>
+    <p>Wykłady odbywają się w czwartki. Pozostałe terminy pochodzą z biuletynu UTW na rok akademicki 2026/2027.</p>
+    <h2>Styczeń 2027</h2>
+    <Wydarzenia lista={WYDARZENIA} />
+  </div>
+</Base>
