@@ -10,7 +10,7 @@ const { title, rok, temat, zdjecia, powrot } = Astro.props;
   <article class="kontener wpis" data-pagefind-body>
     <p class="okruszki"><a href={u(powrot.href)}>{powrot.label}</a></p>
     <h1>{title}</h1>
-    <p class="meta"><span class="pomocniczy" data-pagefind-meta="rok">{rok}</span> <a class="temat" href={u(`/archiwum/temat/${temat}/`)} data-pagefind-filter="temat">{TEMATY[temat]}</a></p>
+    <p class="meta"><a class="temat" href={u(`/archiwum/temat/${temat}/`)} data-pagefind-filter="temat">{TEMATY[temat]}</a> <span class="pomocniczy" data-pagefind-meta="rok">{rok}</span></p>
     <div class="tresc"><slot /></div>
     {zdjecia > 0 && (
       <section aria-label="Galeria zdjęć">
@@ -23,10 +23,14 @@ const { title, rok, temat, zdjecia, powrot } = Astro.props;
   </article>
 </Base>
 <style>
-  .wpis { padding-block: 2rem; }
+  .wpis { padding-block: 2.5rem; }
+  .okruszki { font-size: 0.95rem; }
   .okruszki a::before { content: '‹ '; }
-  .meta { display: flex; gap: 0.6rem; align-items: center; }
-  .tresc { margin-block: 1.5rem 2rem; font-size: 1.05rem; }
-  .galeria { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
-  @media (min-width: 48rem) { .galeria { grid-template-columns: repeat(4, 1fr); } }
+  .meta { display: flex; gap: 0.8rem; margin: 1.5rem 0 0.6rem; }
+  h1 { max-width: 22ch; }
+  .tresc { margin-block: 2rem 3rem; font-size: 1.05rem; border-top: 1px solid var(--linia); padding-top: 1.5rem; }
+  .tresc :global(p:first-child) { font-family: var(--font-szeryf); font-size: 1.35rem; line-height: 1.5; }
+  section h2 { border-top: 1px solid var(--atrament); padding-top: 0.9rem; }
+  .galeria { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
+  @media (min-width: 48rem) { .galeria { grid-template-columns: repeat(3, 1fr); } }
 </style>

@@ -5,83 +5,88 @@ import Base from '../layouts/Base.astro';
 import Kartka from '../components/Kartka.astro';
 import Wydarzenia from '../components/Wydarzenia.astro';
 import ListaWpisow from '../components/ListaWpisow.astro';
-import { WYDARZENIA, rozbijDate } from '../data/site';
+import Zdjecie from '../components/Zdjecie.astro';
+import { WYDARZENIA, TEMATY } from '../data/site';
 
 const aktualnosci = (await getCollection('aktualnosci')).sort((a, b) => b.data.nr - a.data.nr);
+const [wyrozniony, ...pozostale] = aktualnosci;
 const [najblizsze, ...kolejne] = WYDARZENIA;
-const d = rozbijDate(najblizsze.data);
 ---
 <Base title="Start">
-  <section class="sekcja sekcja--mgla">
-    <div class="kontener bohater">
-      <div class="powitanie">
-        <h1>Wykłady, zajęcia i wyjazdy dla seniorów z Siewierza i okolic</h1>
-        <p>Stowarzyszenie Uniwersytet Trzeciego Wieku w Siewierzu. Nauka to pokarm dla rozumu.</p>
-      </div>
-      <div class="najblizsze">
-        <h2>Najbliższe spotkanie</h2>
-        <div class="najblizsze-tresc">
-          <Kartka data={najblizsze.data} duza />
-          <div>
-            <p class="tytul">{najblizsze.tytul}</p>
-            <p class="kiedy">{d.dzienTyg}, {d.dzien} {d.miesiac}<br />godz. {najblizsze.godzina}</p>
-            <p class="pomocniczy">{najblizsze.opis}</p>
-          </div>
-        </div>
-      </div>
+  <section class="kontener bohater">
+    <div class="powitanie">
+      <h1>Wykłady, zajęcia i wyjazdy dla seniorów z Siewierza i okolic</h1>
+      <blockquote>
+        <p>„Nauka to pokarm dla rozumu”</p>
+        <footer>Lew Tołstoj, motto Stowarzyszenia</footer>
+      </blockquote>
+    </div>
+    <div class="najblizsze">
+      <h2>Najbliższe spotkanie</h2>
+      <Kartka data={najblizsze.data} duza />
+      <p class="tytul">{najblizsze.tytul}</p>
+      <p class="godzina">godz. {najblizsze.godzina}</p>
+      <p class="pomocniczy">{najblizsze.opis}</p>
+      <a href={u('/kalendarz/')}>Kalendarz wydarzeń</a>
     </div>
   </section>
 
-  <div class="kontener uklad sekcja">
-    <section aria-labelledby="h-akt">
-      <h2 id="h-akt">Aktualności</h2>
-      <ListaWpisow wpisy={aktualnosci.slice(0, 4)} baza="/aktualnosci/" />
-      <p class="dalej"><a class="przycisk" href={u('/aktualnosci/')}>Wszystkie aktualności</a></p>
-    </section>
-    <aside aria-labelledby="h-kal">
-      <h2 id="h-kal">W kalendarzu</h2>
-      <Wydarzenia lista={kolejne.slice(0, 3)} />
-      <p class="dalej"><a href={u('/kalendarz/')}>Cały kalendarz wydarzeń</a></p>
-    </aside>
+  <section class="kontener wyrozniony" aria-labelledby="h-wyr">
+    <a href={u(`/aktualnosci/${wyrozniony.id}/`)} tabindex="-1" aria-hidden="true"><Zdjecie podpis={`Zdjęcie: ${wyrozniony.data.title}`} proporcja="16 / 7" /></a>
+    <div class="wyrozniony-opis">
+      <p class="meta"><a class="temat" href={u(`/archiwum/temat/${wyrozniony.data.temat}/`)}>{TEMATY[wyrozniony.data.temat]}</a> <span class="pomocniczy">{wyrozniony.data.rok}</span></p>
+      <h2 id="h-wyr"><a href={u(`/aktualnosci/${wyrozniony.id}/`)}>{wyrozniony.data.title}</a></h2>
+    </div>
+  </section>
+
+  <section class="kontener sekcja" aria-labelledby="h-akt">
+    <div class="naglowek-sekcji"><h2 id="h-akt">Aktualności</h2><a href={u('/aktualnosci/')}>Wszystkie aktualności</a></div>
+    <ListaWpisow wpisy={pozostale.slice(0, 3)} baza="/aktualnosci/" />
+  </section>
+
+  <div class="sekcja--tlo">
+    <div class="kontener sekcja uklad">
+      <section aria-labelledby="h-kal">
+        <div class="naglowek-sekcji"><h2 id="h-kal">W programie</h2><a href={u('/kalendarz/')}>Cały kalendarz</a></div>
+        <Wydarzenia lista={kolejne.slice(0, 3)} />
+      </section>
+      <section aria-labelledby="h-skroty">
+        <div class="naglowek-sekcji"><h2 id="h-skroty">Na skróty</h2></div>
+        <ul class="skroty">
+          <li><a href={u('/harmonogram/')}>Harmonogram zajęć</a><span>Dni i godziny zajęć sekcji</span></li>
+          <li><a href={u('/erasmus/')}>Erasmus+ i granty</a><span>Projekty i wyjazdy szkoleniowe</span></li>
+          <li><a href={u('/przekaz-1-5-procent/')}>Przekaż 1,5% podatku</a><span>Jak wesprzeć UTW w zeznaniu PIT</span></li>
+          <li><a href={u('/archiwum/')}>Archiwum relacji</a><span>Wydarzenia z lat 2022–2026</span></li>
+        </ul>
+      </section>
+    </div>
   </div>
-
-  <section class="sekcja sekcja--mgla" aria-labelledby="h-skroty">
-    <div class="kontener">
-      <h2 id="h-skroty">Na skróty</h2>
-      <ul class="skroty">
-        <li><a href={u('/harmonogram/')}><strong>Harmonogram zajęć</strong><span>Dni i godziny zajęć sekcji</span></a></li>
-        <li><a href={u('/erasmus/')}><strong>Erasmus+ i granty</strong><span>Nasze projekty i wyjazdy szkoleniowe</span></a></li>
-        <li><a href={u('/przekaz-1-5-procent/')}><strong>Przekaż 1,5% podatku</strong><span>Jak wesprzeć UTW w zeznaniu PIT</span></a></li>
-        <li><a href={u('/archiwum/')}><strong>Archiwum relacji</strong><span>Wydarzenia z lat 2022–2026</span></a></li>
-      </ul>
-    </div>
-  </section>
 </Base>
 <style>
-  .bohater { display: grid; gap: 2rem; align-items: center; }
-  .powitanie p { font-size: 1.1rem; }
-  .najblizsze { background: var(--papier); border: 2px solid var(--atrament); border-radius: 10px; padding: 1.25rem; }
-  .najblizsze h2 { font-size: 1.1rem; font-family: var(--font-tekst); color: var(--szary); margin-bottom: 0.8rem; }
-  .najblizsze-tresc { display: flex; gap: 1.25rem; align-items: center; }
-  .tytul { font-family: var(--font-naglowki); font-weight: 700; font-size: 1.4rem; line-height: 1.2; margin-bottom: 0.4rem; }
-  .kiedy { font-weight: 700; margin-bottom: 0.4rem; }
-  .najblizsze .pomocniczy { margin: 0; }
-  .uklad { display: grid; gap: 2.5rem; }
-  .dalej { margin-top: 1.5rem; }
-  .skroty { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; }
-  .skroty a {
-    display: block; height: 100%; padding: 1rem 1.2rem;
-    background: var(--papier); border-left: 6px solid var(--musztarda); border-radius: 4px;
-    text-decoration: none;
-  }
-  .skroty a:hover { border-left-color: var(--zielen); }
-  .skroty strong { display: block; font-size: 1.1rem; }
+  .bohater { display: grid; gap: 2.5rem; padding-block: 3rem 2.5rem; }
+  blockquote { margin: 1.5rem 0 0; padding-left: 1rem; border-left: 2px solid var(--bordo); }
+  blockquote p { font-family: var(--font-szeryf); font-style: italic; font-size: 1.35rem; margin: 0; }
+  blockquote footer { color: var(--szary); font-size: 0.95rem; }
+  .najblizsze { border-top: 1px solid var(--atrament); padding-top: 0.9rem; }
+  .najblizsze h2 { font-family: var(--font-tekst); font-size: 0.95rem; font-weight: 600; color: var(--szary); letter-spacing: 0; margin-bottom: 0.6rem; }
+  .tytul { font-family: var(--font-szeryf); font-size: 1.8rem; line-height: 1.2; margin: 0.6rem 0 0.2rem; }
+  .godzina { color: var(--bordo); font-weight: 600; margin-bottom: 0.3rem; }
+  .najblizsze a { font-weight: 600; }
+  .wyrozniony-opis { padding-top: 1rem; }
+  .wyrozniony h2 { font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem); margin: 0; }
+  .wyrozniony h2 a { text-decoration: none; }
+  .wyrozniony h2 a:hover { text-decoration: underline; color: var(--atrament); }
+  .meta { display: flex; gap: 0.8rem; margin: 0 0 0.3rem; font-size: 0.9rem; }
+  .uklad { display: grid; gap: 3rem; }
+  .skroty { list-style: none; padding: 0; margin: 0; }
+  .skroty li { padding-block: 0.9rem; border-bottom: 1px solid var(--linia); }
+  .skroty li:first-child { padding-top: 0.2rem; }
+  .skroty a { display: block; font-family: var(--font-szeryf); font-size: 1.35rem; text-decoration: none; }
+  .skroty a:hover { text-decoration: underline; }
   .skroty span { color: var(--szary); font-size: 0.95rem; }
-  @media (max-width: 40rem) { .najblizsze-tresc { gap: 1rem; } .najblizsze-tresc :global(.duza) { width: 6.2rem; } .najblizsze-tresc :global(.duza .dzien) { font-size: 2.8rem; } .tytul { font-size: 1.2rem; } }
-  @media (min-width: 48rem) { .skroty { grid-template-columns: repeat(2, 1fr); } }
   @media (min-width: 64rem) {
-    .bohater { grid-template-columns: 1.2fr 1fr; }
-    .uklad { grid-template-columns: 1.7fr 1fr; }
-    .skroty { grid-template-columns: repeat(4, 1fr); }
+    .bohater { grid-template-columns: 1.7fr 1fr; align-items: end; padding-block: 4.5rem 3.5rem; }
+    .wyrozniony { display: grid; grid-template-columns: 1.7fr 1fr; gap: 2.5rem; align-items: end; }
+    .uklad { grid-template-columns: 1.5fr 1fr; gap: 4rem; }
   }
 </style>

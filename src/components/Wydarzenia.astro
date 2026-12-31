@@ -4,26 +4,28 @@ import { rozbijDate } from '../data/site';
 interface Props { lista: { data: string; godzina: string; tytul: string; opis: string }[] }
 const { lista } = Astro.props;
 ---
-<ul class="wydarzenia">
+<ul class="program">
   {lista.map((w) => {
     const d = rozbijDate(w.data);
     return (
       <li>
         <Kartka data={w.data} />
-        <div>
+        <div class="szczegoly">
+          <span class="godzina">godz. {w.godzina}</span>
           <h3>{w.tytul}</h3>
-          <p class="kiedy">{d.dzienTyg}, {d.dzien} {d.miesiac}, godz. {w.godzina}</p>
           <p class="pomocniczy">{w.opis}</p>
+          <span class="sr-only">{d.dzienTyg}, {d.dzien} {d.miesiac}</span>
         </div>
       </li>
     );
   })}
 </ul>
 <style>
-  .wydarzenia { list-style: none; margin: 0; padding: 0; }
-  .wydarzenia li { display: flex; gap: 1rem; align-items: flex-start; padding-block: 1rem; border-bottom: 1px solid var(--linia); }
-  .wydarzenia li:last-child { border-bottom: 0; }
-  h3 { margin-bottom: 0.2rem; }
-  .kiedy { font-weight: 700; margin-bottom: 0.2rem; }
-  .pomocniczy { margin: 0; }
+  .program { list-style: none; margin: 0; padding: 0; }
+  .program li { display: flex; gap: 1.25rem; align-items: flex-start; padding-block: 1.2rem; border-bottom: 1px solid var(--linia); }
+  .program li:first-child { padding-top: 0.2rem; }
+  .godzina { display: block; font-size: 0.9rem; color: var(--bordo); font-weight: 600; }
+  h3 { margin: 0.1rem 0 0.25rem; }
+  .pomocniczy { margin: 0; font-size: 0.95rem; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 </style>

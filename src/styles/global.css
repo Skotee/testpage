@@ -1,20 +1,20 @@
-@import '@fontsource/lexend/400.css';
-@import '@fontsource/lexend/600.css';
-@import '@fontsource/literata/600.css';
-@import '@fontsource/literata/700.css';
+@import '@fontsource/source-sans-3/400.css';
+@import '@fontsource/source-sans-3/600.css';
+@import '@fontsource/newsreader/400.css';
+@import '@fontsource/newsreader/500.css';
+@import '@fontsource/newsreader/400-italic.css';
 
 :root {
-  --atrament: #1b2a41;   /* tekst, nagłówki, bloki dat */
+  --atrament: #1d2026;   /* tekst, stopka */
   --papier: #ffffff;     /* tło */
-  --mgla: #eef1f5;       /* tło sekcji */
-  --linia: #c5cdd8;      /* obramowania */
-  --musztarda: #f2b630;  /* komunikaty, akcent kalendarza */
-  --zielen: #2e6a4f;     /* linki aktywne, tematy */
-  --szary: #4a5668;      /* tekst pomocniczy (kontrast 7:1) */
+  --tlo: #f3f4f5;        /* tło sekcji, zaślepki zdjęć */
+  --linia: #d9dbde;      /* cienkie linie */
+  --bordo: #7b2d3b;      /* jedyny akcent: linki, aktywne elementy */
+  --szary: #5c6068;      /* tekst pomocniczy (kontrast > 6:1) */
 
-  --font-tekst: 'Lexend', system-ui, sans-serif;
-  --font-naglowki: 'Literata', Georgia, serif;
-  --szer: 70rem;
+  --font-tekst: 'Source Sans 3', system-ui, sans-serif;
+  --font-szeryf: 'Newsreader', Georgia, serif;
+  --szer: 74rem;
   --tekst: 40rem;
 }
 
@@ -30,51 +30,49 @@ body {
 img { max-width: 100%; display: block; }
 
 h1, h2, h3 {
-  font-family: var(--font-naglowki);
-  font-weight: 700;
-  line-height: 1.2;
+  font-family: var(--font-szeryf);
+  font-weight: 400;
+  line-height: 1.15;
   margin: 0 0 0.6em;
   text-wrap: balance;
+  letter-spacing: -0.01em;
 }
-h1 { font-size: clamp(1.75rem, 1.3rem + 2vw, 2.6rem); }
-h2 { font-size: clamp(1.35rem, 1.15rem + 1vw, 1.8rem); }
-h3 { font-size: 1.15rem; }
+h1 { font-size: clamp(2.1rem, 1.4rem + 3vw, 3.6rem); }
+h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem); }
+h3 { font-size: 1.3rem; font-weight: 500; }
 p { margin: 0 0 1em; max-width: var(--tekst); }
 
-a { color: var(--atrament); text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
-a:hover { color: var(--zielen); }
-:focus-visible { outline: 4px solid var(--musztarda); outline-offset: 3px; border-radius: 2px; }
+a { color: var(--atrament); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { color: var(--bordo); }
+:focus-visible { outline: 3px solid var(--bordo); outline-offset: 3px; }
 
-.kontener { width: min(100% - 2rem, var(--szer)); margin-inline: auto; }
-.sekcja { padding-block: 2.5rem; }
-.sekcja--mgla { background: var(--mgla); }
+.kontener { width: min(100% - 2.5rem, var(--szer)); margin-inline: auto; }
+.sekcja { padding-block: 3rem; }
+.sekcja--tlo { background: var(--tlo); }
+
+.naglowek-sekcji {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap;
+  border-top: 1px solid var(--atrament); padding-top: 0.9rem; margin-bottom: 1.8rem;
+}
+.naglowek-sekcji h2 { margin: 0; }
+.naglowek-sekcji a { font-weight: 600; }
 
 .pomin { position: absolute; left: -999px; top: 0.5rem; background: var(--atrament); color: var(--papier); padding: 0.6rem 1rem; z-index: 10; }
 .pomin:focus { left: 0.5rem; }
-
 .pomocniczy { color: var(--szary); }
 
 .przycisk {
   display: inline-block;
-  background: var(--atrament);
-  color: var(--papier);
-  padding: 0.7rem 1.2rem;
-  border-radius: 6px;
+  border: 1px solid var(--atrament);
+  color: var(--atrament);
+  padding: 0.65rem 1.3rem;
   text-decoration: none;
-  font-weight: 700;
+  font-weight: 600;
 }
-.przycisk:hover { background: var(--zielen); color: var(--papier); }
+.przycisk:hover { background: var(--atrament); color: var(--papier); }
 
-.temat {
-  display: inline-block;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--zielen);
-  border: 2px solid currentColor;
-  border-radius: 999px;
-  padding: 0.05rem 0.65rem;
-  text-decoration: none;
-}
+.temat { color: var(--bordo); font-weight: 600; text-decoration: none; }
+.temat:hover { text-decoration: underline; color: var(--bordo); }
 
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
 
@@ -83,3 +81,4 @@ a:hover { color: var(--zielen); }
   html { font-size: 100%; }
   a { text-decoration: none; }
 }
+a[aria-hidden='true'] { text-decoration: none; display: block; }

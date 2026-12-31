@@ -21,13 +21,13 @@ import { ZAJECIA } from '../data/site';
   table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
   caption { caption-side: bottom; text-align: left; padding-top: 0.6rem; font-size: 0.9rem; }
   th, td { text-align: left; padding: 0.7rem 0.6rem; border-bottom: 1px solid var(--linia); vertical-align: top; }
-  thead th { border-bottom: 3px solid var(--atrament); }
-  tbody th { font-weight: 700; }
+  thead th { border-bottom: 1px solid var(--atrament); font-weight: 600; color: var(--szary); font-size: 0.9rem; }
+  tbody th { font-family: var(--font-szeryf); font-weight: 400; font-size: 1.2rem; }
   @media (max-width: 40rem) {
     thead { position: absolute; left: -9999px; }
     tr { display: block; padding-block: 0.8rem; border-bottom: 1px solid var(--linia); }
     th, td { display: block; border: 0; padding: 0.1rem 0; }
-    tbody th { font-size: 1.1rem; margin-bottom: 0.3rem; }
+    tbody th { font-size: 1.3rem; margin-bottom: 0.3rem; }
     td::before { content: attr(data-etykieta) ': '; color: var(--szary); }
   }
 </style>

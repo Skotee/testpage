@@ -7,8 +7,8 @@ const aktywny = (href: string) => href === '/' ? sciezka === u('/') : sciezka.st
 <header class="naglowek">
   <div class="kontener pasek">
     <a class="znak" href={u('/')}>
-      <span class="znak-logo" aria-hidden="true">UTW</span>
-      <span class="znak-nazwa">Uniwersytet Trzeciego Wieku <span>w Siewierzu</span></span>
+      <span class="znak-nazwa">Uniwersytet Trzeciego Wieku</span>
+      <span class="znak-miejsce">w Siewierzu</span>
     </a>
     <details class="menu-mobilne">
       <summary>Menu</summary>
@@ -31,47 +31,37 @@ const aktywny = (href: string) => href === '/' ? sciezka === u('/') : sciezka.st
 </header>
 <style>
   .naglowek { border-bottom: 1px solid var(--linia); background: var(--papier); }
-  .pasek { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 0.9rem; position: relative; }
-  .znak { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
-  .znak-logo {
-    display: grid; place-items: center;
-    width: 2.7rem; height: 2.7rem; flex: none;
-    border-radius: 50%;
-    background: var(--atrament); color: var(--musztarda);
-    font-family: var(--font-naglowki); font-weight: 700; font-size: 0.85rem;
-  }
-  .znak-nazwa { font-family: var(--font-naglowki); font-weight: 700; font-size: 0.85rem; line-height: 1.25; max-width: 11.5rem; }
-  @media (min-width: 40rem) { .znak-nazwa { font-size: 1rem; max-width: none; } }
-  .znak-nazwa span { display: block; font-weight: 600; color: var(--szary); }
+  .pasek { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.1rem; position: relative; }
+  .znak { text-decoration: none; display: block; line-height: 1.15; }
+  .znak-nazwa { display: block; font-family: var(--font-szeryf); font-size: 1.25rem; }
+  .znak-miejsce { display: block; font-family: var(--font-szeryf); font-style: italic; font-size: 1.05rem; color: var(--szary); }
 
   .menu-mobilne summary {
     list-style: none; cursor: pointer;
-    font-weight: 700; padding: 0.5rem 0.8rem;
-    border: 2px solid var(--atrament); border-radius: 6px;
+    font-weight: 600; padding: 0.5rem 0.9rem;
+    border: 1px solid var(--atrament);
   }
   .menu-mobilne summary::-webkit-details-marker { display: none; }
-  .menu-mobilne summary::before { content: '☰'; margin-right: 0.45rem; }
-  .menu-mobilne[open] summary::before { content: '✕'; }
   .menu-mobilne nav {
     position: absolute; left: 0; right: 0; top: 100%; z-index: 5;
-    background: var(--papier); border-bottom: 3px solid var(--atrament);
-    box-shadow: 0 12px 24px rgb(27 42 65 / 0.12);
+    background: var(--papier); border-top: 1px solid var(--linia); border-bottom: 1px solid var(--atrament);
   }
-  .menu-mobilne ul { list-style: none; margin: 0; padding: 0.5rem 1rem 1rem; }
+  .menu-mobilne ul { list-style: none; margin: 0; padding: 0.25rem 1.25rem 1rem; }
   .menu-mobilne li a {
-    display: block; padding: 0.8rem 0.25rem;
+    display: block; padding: 0.85rem 0;
     border-bottom: 1px solid var(--linia);
-    text-decoration: none; font-size: 1.1rem; font-weight: 700;
+    text-decoration: none; font-family: var(--font-szeryf); font-size: 1.35rem;
   }
-  .menu-mobilne a[aria-current='page'] { color: var(--zielen); }
+  .menu-mobilne a[aria-current='page'] { color: var(--bordo); }
 
   .menu-pelne { display: none; }
   @media (min-width: 64rem) {
+    .znak-nazwa { font-size: 1.45rem; }
     .menu-mobilne { display: none; }
     .menu-pelne { display: block; }
-    .menu-pelne ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem 1.8rem; padding: 0 0 0.2rem; margin-block: 0; }
-    .menu-pelne a { display: block; padding: 0.4rem 0 0.5rem; text-decoration: none; font-weight: 700; border-bottom: 4px solid transparent; }
-    .menu-pelne a:hover { border-bottom-color: var(--linia); color: var(--atrament); }
-    .menu-pelne a[aria-current='page'] { border-bottom-color: var(--musztarda); }
+    .menu-pelne ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem 2rem; padding: 0 0 0.9rem; margin-block: 0; }
+    .menu-pelne a { text-decoration: none; padding-bottom: 0.2rem; border-bottom: 1px solid transparent; }
+    .menu-pelne a:hover { border-bottom-color: var(--atrament); color: var(--atrament); }
+    .menu-pelne a[aria-current='page'] { color: var(--bordo); border-bottom-color: var(--bordo); }
   }
 </style>

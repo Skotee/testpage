@@ -20,14 +20,16 @@ const lata = [...new Set(wpisy.map((w) => w.data.rok))];
     {lata.map((r) => (
       <section aria-labelledby={`rok-${r}`} class="rok">
         <h2 id={`rok-${r}`}>{r}</h2>
-        <ListaWpisow wpisy={wpisy.filter((w) => w.data.rok === r)} baza="/archiwum/" zdjecia={false} />
+        <ListaWpisow wpisy={wpisy.filter((w) => w.data.rok === r)} baza="/archiwum/" uklad="lista" />
       </section>
     ))}
   </div>
 </Base>
 <style>
-  .lata h2 { font-size: 1.1rem; font-family: var(--font-tekst); }
-  .lata ul { list-style: none; padding: 0; margin: 0 0 1rem; display: flex; gap: 1.2rem; flex-wrap: wrap; font-weight: 700; font-size: 1.1rem; }
-  .rok { padding-top: 1.5rem; }
-  .rok h2 { border-bottom: 4px solid var(--musztarda); display: inline-block; padding-bottom: 0.1rem; }
+  .lata h2 { font-size: 0.95rem; font-family: var(--font-tekst); font-weight: 600; color: var(--szary); letter-spacing: 0; margin-bottom: 0.4rem; }
+  .lata ul { list-style: none; padding: 0; margin: 0 0 1rem; display: flex; gap: 1.6rem; flex-wrap: wrap; font-family: var(--font-szeryf); font-size: 1.25rem; }
+  .lata a { text-decoration: none; }
+  .lata a:hover { text-decoration: underline; }
+  .rok { padding-top: 2rem; }
+  .rok h2 { border-top: 1px solid var(--atrament); padding-top: 0.9rem; }
 </style>

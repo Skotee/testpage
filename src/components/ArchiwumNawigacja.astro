@@ -14,8 +14,9 @@ const { aktywny } = Astro.props;
   </ul>
 </nav>
 <style>
-  .tematy h2 { font-size: 1.1rem; font-family: var(--font-tekst); }
-  ul { list-style: none; padding: 0; margin: 0 0 2rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  a { display: inline-block; padding: 0.4rem 0.9rem; border: 2px solid var(--atrament); border-radius: 999px; text-decoration: none; font-weight: 700; }
-  a[aria-current='page'] { background: var(--atrament); color: var(--papier); }
+  .tematy h2 { font-size: 0.95rem; font-family: var(--font-tekst); font-weight: 600; color: var(--szary); letter-spacing: 0; margin-bottom: 0.4rem; }
+  ul { list-style: none; padding: 0; margin: 0 0 2.5rem; display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; }
+  a { text-decoration: none; font-family: var(--font-szeryf); font-size: 1.25rem; border-bottom: 1px solid transparent; }
+  a:hover { border-bottom-color: var(--atrament); color: var(--atrament); }
+  a[aria-current='page'] { color: var(--bordo); border-bottom-color: var(--bordo); }
 </style>

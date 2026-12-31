@@ -3,31 +3,30 @@ import { u } from '../data/url';
 import Zdjecie from './Zdjecie.astro';
 import { TEMATY } from '../data/site';
 interface Wpis { id: string; data: { title: string; rok: number; temat: keyof typeof TEMATY; zdjecia: number } }
-interface Props { wpisy: Wpis[]; baza: string; zdjecia?: boolean }
-const { wpisy, baza, zdjecia = true } = Astro.props;
+interface Props { wpisy: Wpis[]; baza: string; uklad?: 'siatka' | 'lista' }
+const { wpisy, baza, uklad = 'siatka' } = Astro.props;
 ---
-<ul class:list={['wpisy', { 'bez-zdjec': !zdjecia }]}>
+<ul class:list={['wpisy', uklad]}>
   {wpisy.map((w) => (
     <li>
-      {zdjecia && <Zdjecie podpis={`Zdjęcie: ${w.data.title}`} />}
-      <div>
+      {uklad === 'siatka' && <a href={u(`${baza}${w.id}/`)} tabindex="-1" aria-hidden="true"><Zdjecie podpis={`Zdjęcie: ${w.data.title}`} /></a>}
+      <div class="opis">
+        <p class="meta"><a class="temat" href={u(`/archiwum/temat/${w.data.temat}/`)}>{TEMATY[w.data.temat]}</a> <span class="pomocniczy">{w.data.rok}</span></p>
         <h3><a href={u(`${baza}${w.id}/`)}>{w.data.title}</a></h3>
-        <p class="meta"><span class="pomocniczy">{w.data.rok}</span> <a class="temat" href={u(`/archiwum/temat/${w.data.temat}/`)}>{TEMATY[w.data.temat]}</a></p>
       </div>
     </li>
   ))}
 </ul>
 <style>
-  .wpisy { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; }
-  .wpisy li { display: grid; grid-template-columns: 1fr; gap: 0.6rem; }
-  .wpisy li > :global(.zdjecie) { aspect-ratio: 16 / 9 !important; }
-  .bez-zdjec li { grid-template-columns: 1fr; gap: 0; padding-bottom: 1rem; border-bottom: 1px solid var(--linia); }
-  h3 { margin-bottom: 0.3rem; font-size: 1.1rem; }
+  .wpisy { list-style: none; margin: 0; padding: 0; }
+  .siatka { display: grid; gap: 2.2rem 2rem; }
+  .siatka .opis { padding-top: 0.8rem; }
+  .lista li { padding-block: 1rem; border-bottom: 1px solid var(--linia); }
+  .lista li:first-child { padding-top: 0; }
+  .meta { display: flex; gap: 0.8rem; margin: 0 0 0.3rem; font-size: 0.9rem; }
+  h3 { margin: 0; font-size: 1.35rem; }
   h3 a { text-decoration: none; }
-  h3 a:hover { text-decoration: underline; }
-  .meta { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin: 0; }
-  @media (min-width: 48rem) {
-    .wpisy:not(.bez-zdjec) li { grid-template-columns: 12rem 1fr; gap: 1rem; }
-    .wpisy li > :global(.zdjecie) { aspect-ratio: 4 / 3 !important; }
-  }
+  h3 a:hover { text-decoration: underline; color: var(--atrament); }
+  @media (min-width: 40rem) { .siatka { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 64rem) { .siatka { grid-template-columns: repeat(3, 1fr); } }
 </style>

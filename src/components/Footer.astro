@@ -4,33 +4,34 @@ import { u } from '../data/url';
 <footer class="stopka">
   <div class="kontener siatka">
     <div>
-      <h2>Kontakt</h2>
+      <p class="nazwa">Uniwersytet Trzeciego Wieku <em>w Siewierzu</em></p>
       <p>Stowarzyszenie Uniwersytet Trzeciego Wieku w Siewierzu<br />
-      e-mail: <a href="mailto:utwsiewierz@tlen.pl">utwsiewierz@tlen.pl</a></p>
-      <p>Powiadomienia SMS: wyślij <strong>SIEWIERZ.UTW</strong> na numer <strong>4322</strong>.</p>
+      <a href="mailto:utwsiewierz@tlen.pl">utwsiewierz@tlen.pl</a></p>
+      <p>Powiadomienia SMS: wyślij SIEWIERZ.UTW na numer 4322.</p>
     </div>
-    <div>
-      <h2>Na skróty</h2>
-      <ul>
-        <li><a href={u('/harmonogram/')}>Harmonogram zajęć</a></li>
-        <li><a href={u('/przekaz-1-5-procent/')}>Przekaż 1,5% podatku</a></li>
-        <li><a href={u('/dokumenty/')}>Dokumenty do pobrania</a></li>
-        <li><a href={u('/klauzula-rodo/')}>Klauzula RODO</a></li>
-        <li><a href={u('/deklaracja-dostepnosci/')}>Deklaracja dostępności</a></li>
-        <li><a href="https://www.facebook.com/">Facebook UTW Siewierz</a></li>
-      </ul>
-    </div>
+    <ul>
+      <li><a href={u('/harmonogram/')}>Harmonogram zajęć</a></li>
+      <li><a href={u('/przekaz-1-5-procent/')}>Przekaż 1,5% podatku</a></li>
+      <li><a href={u('/dokumenty/')}>Dokumenty do pobrania</a></li>
+      <li><a href="https://www.facebook.com/">Facebook</a></li>
+    </ul>
+    <ul>
+      <li><a href={u('/kontakt/')}>Kontakt</a></li>
+      <li><a href={u('/klauzula-rodo/')}>Klauzula RODO</a></li>
+      <li><a href={u('/deklaracja-dostepnosci/')}>Deklaracja dostępności</a></li>
+    </ul>
   </div>
   <p class="kontener prototyp">Prototyp nowej strony. Daty, godziny, zdjęcia i treści wpisów są przykładowe.</p>
 </footer>
 <style>
-  .stopka { background: var(--atrament); color: var(--papier); padding-block: 2.5rem 1.5rem; margin-top: 3rem; }
-  .stopka a { color: var(--papier); }
-  .stopka a:hover { color: var(--musztarda); }
-  .stopka h2 { font-size: 1.2rem; color: var(--musztarda); }
-  .stopka ul { list-style: none; padding: 0; margin: 0; }
-  .stopka li { padding-block: 0.3rem; }
+  .stopka { background: var(--atrament); color: #e9eaec; padding-block: 3rem 1.5rem; margin-top: 4rem; }
+  .stopka a { color: #ffffff; }
+  .stopka a:hover { color: #e6b8c0; }
+  .nazwa { font-family: var(--font-szeryf); font-size: 1.5rem; color: #fff; line-height: 1.2; }
+  .nazwa em { color: #b9bcc2; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li { padding-block: 0.3rem; }
   .siatka { display: grid; gap: 1.5rem; }
-  @media (min-width: 48rem) { .siatka { grid-template-columns: 1.3fr 1fr; } }
-  .prototyp { font-size: 0.85rem; opacity: 0.85; border-top: 1px solid rgb(255 255 255 / 0.25); padding-top: 1rem; margin-top: 1.5rem; max-width: none; }
+  @media (min-width: 48rem) { .siatka { grid-template-columns: 2fr 1fr 1fr; } }
+  .prototyp { font-size: 0.85rem; color: #b9bcc2; border-top: 1px solid rgb(255 255 255 / 0.2); padding-top: 1rem; margin-top: 2rem; max-width: none; }
 </style>

@@ -13,7 +13,7 @@ const wpisy = wszystkie.filter((w) => w.data.temat === temat).sort((a, b) => b.d
 ---
 <Base title={TEMATY[temat]}>
   <div class="kontener sekcja">
-    <p><a href={u('/archiwum/')}>‹ Archiwum</a></p>
+    <p class="okruszki"><a href={u('/archiwum/')}>‹ Archiwum</a></p>
     <h1>{TEMATY[temat]}</h1>
     <ArchiwumNawigacja aktywny={temat} />
     <ul class="lista">
@@ -24,8 +24,9 @@ const wpisy = wszystkie.filter((w) => w.data.temat === temat).sort((a, b) => b.d
   </div>
 </Base>
 <style>
-  .lista { list-style: none; padding: 0; margin: 0; }
-  .lista li { padding-block: 0.8rem; border-bottom: 1px solid var(--linia); font-size: 1.05rem; }
-  .lista a { font-weight: 700; text-decoration: none; }
+  .okruszki { font-size: 0.95rem; }
+  .lista { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--atrament); }
+  .lista li { padding-block: 0.9rem; border-bottom: 1px solid var(--linia); display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
+  .lista a { font-family: var(--font-szeryf); font-size: 1.3rem; text-decoration: none; }
   .lista a:hover { text-decoration: underline; }
 </style>
